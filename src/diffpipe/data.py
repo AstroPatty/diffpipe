@@ -32,6 +32,7 @@ u.add_enabled_units(cu)
 COLUMNS_TO_SKIP = ["ra", "dec"]
 COLUMN_RENAMES = {"ra_nfw": "ra", "dec_nfw": "dec"}
 UNIT_MAP = {"ra_obs": u.deg, "dec_obs": u.deg}
+GAL_ID = "gal_id"
 
 # Column holding each galaxy's id. Inputs may ship with their own ids, which are kept
 # as they are. Otherwise diffpipe generates them (see SLICE_ID_SHIFT).
