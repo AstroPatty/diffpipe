@@ -1,20 +1,26 @@
-#!/usr/bin/env bash
+#!/bin/bash
+
+#SBATCH -A m1727
+#SBATCH -C cpu
+#SBATCH --qos=regular
+#SBATCH --time=3:00:00
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=1
+#SBATCH --output=logs/diffpipe_%j.log
+#SBATCH --error=logs/diffpipe_%j.err
+
 #
-# Launch the diffpipe container.
+# Run diffpipe in a fully containerized environment.
 #
-# Set options in the configuration block below, or export them before running.
-# Non-empty DIFFPIPE_* options are passed to the container with `podman_hpc run -e`;
-# empty/unset options are omitted so the container defaults apply.
+# Important options:
+# 	INPUT_DIR - Required. path on disk to the data
+# 	OUTPUT_DIR - Required. path on disk to the output, will attempt to create if it does not exist
+# 	SCRATCH_DIR - Optional. If set, data is written to scratch first and then copied to OUTPUT_DIR
 #
-# Input and output are bind-mounted at /input and /output in the container.
-# If SCRATCH_DIR is set, it is mounted at /scratch and the container is told
-# about it via DIFFPIPE_SCRATCH, so the entrypoint passes `--scratch /scratch`
-# to `diffpipe run`.
+# Remaining options should generally be fine with their defaults. See `diffpipe --help` for descriptions
+# 
+# Simply set relevant options and submit the script to Slurm. Container will automatically be downloaded
 #
-# Usage:
-#   ./run-diffpipe.sh                       # run the pipeline
-#   ./run-diffpipe.sh --help                # show `diffpipe run` help
-#   ./run-diffpipe.sh run /input /output    # explicit `diffpipe run` invocation
 #
 set -euo pipefail
 
