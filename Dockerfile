@@ -39,6 +39,7 @@ FROM python:3.14-slim-bookworm
 RUN useradd --create-home --uid 1000 diffpipe
 
 COPY --from=builder /opt/venv /opt/venv
+COPY --chmod=0755 entrypoint.sh /usr/local/bin/diffpipe-entrypoint
 
 ENV PATH="/opt/venv/bin:$PATH" \
     PYTHONUNBUFFERED=1
@@ -48,6 +49,10 @@ WORKDIR /data
 
 # Note: inside a container, the defaults for --n-procs (cpu_count) and --max-memory
 # (75% of physical memory) see the host's totals, not limits set with --cpus/--memory.
-# Pass -n and --max-memory explicitly when running with resource limits.
-ENTRYPOINT ["diffpipe"]
-CMD ["run", "--help"]
+# Set DIFFPIPE_N_PROCS and DIFFPIPE_MAX_MEMORY explicitly when running with resource
+# limits.
+#
+# The entrypoint runs `diffpipe run`, configured by the DIFFPIPE_* environment
+# variables documented in entrypoint.sh, then builds an opencosmo layout cache
+# for the output. Arguments passed to `docker run` are appended to `diffpipe run`.
+ENTRYPOINT ["/bin/bash", "/usr/local/bin/diffpipe-entrypoint"]
