@@ -3,7 +3,6 @@ import os
 import sys
 from functools import partial
 from pathlib import Path
-from typing import Optional
 
 import click
 from loguru import logger
@@ -30,8 +29,8 @@ def diffpipe():
 
 
 @click.command()
-@click.argument("input_folder", required=True, type=DATA_FOLDER)
-@click.argument("output_folder", required=True, type=OUTPUT_FOLDER)
+@click.argument("input_folder", required=False, default="/input", type=DATA_FOLDER)
+@click.argument("output_folder", required=False, default="/output", type=OUTPUT_FOLDER)
 @click.option(
     "--scratch",
     required=False,
@@ -40,7 +39,6 @@ def diffpipe():
     "directly, copied to OUTPUT_FOLDER in the background as soon as it is finished, "
     "and then removed from scratch",
 )
-@click.option("--pre-copy", "-p", is_flag=True, hidden=True)
 @click.option(
     "--in-memory/--no-in-memory",
     default=True,
@@ -98,13 +96,12 @@ def diffpipe():
 def run(
     input_folder: Path,
     output_folder: Path,
-    scratch: Optional[Path],
-    pre_copy: bool,
+    scratch: Path | None,
     in_memory: bool,
-    max_memory: Optional[float],
+    max_memory: float | None,
     overwrite: bool,
     restart: bool,
-    n_procs: Optional[int],
+    n_procs: int | None,
     index_depth: int,
     simulation: str,
 ):
@@ -122,12 +119,6 @@ def run(
     except BadInputError:
         logger.critical("Terminating due to previous error")
         sys.exit(1)
-
-    if pre_copy:
-        logger.warning(
-            "--pre-copy is deprecated and has no effect. Inputs are no longer copied "
-            "to scratch"
-        )
 
     work_orders = build_work_orders(
         input_folder, output_folder, simulation, overwrite, restart
