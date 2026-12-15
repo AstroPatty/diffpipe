@@ -15,7 +15,8 @@
 # Important options:
 # 	INPUT_DIR - Required. path on disk to the data
 # 	OUTPUT_DIR - Required. path on disk to the output, will attempt to create if it does not exist
-# 	SCRATCH_DIR - Optional. If set, data is written to scratch first and then copied to OUTPUT_DIR
+# 	SCRATCH_DIR - Optional. If set, data is written to scratch first and then copied to OUTPUT_DIR.
+#		diffpipe works in SCRATCH_DIR/diffpipe, which is wiped at the start of the run and removed at the end
 #
 # Remaining options should generally be fine with their defaults. See `diffpipe --help` for descriptions
 # 
@@ -39,9 +40,15 @@ OUTPUT_DIR="${DIFFPIPE_OUTPUT_DIR:-}"
 # automatic --scratch flag.
 SCRATCH_DIR="${DIFFPIPE_SCRATCH_DIR:-}"
 
-# Extra `podman_hpc run` arguments, e.g.
-#   PODMAN_HPC_RUN_ARGS=(--user "$(id -u):$(id -g)" --network host)
-PODMAN_HPC_RUN_ARGS=()
+# Extra `podman_hpc run` arguments.
+#
+# podman-hpc is rootless: only root inside the container maps to your account on
+# the host, and every other container uid (including the image's default
+# `diffpipe` user) maps to an unprivileged sub-uid that can't read or write your
+# directories. Running as 0:0 makes the container act as you, so the mounts are
+# accessible and outputs are owned by you. (Your own uid via `--user $(id -u)`
+# does NOT work here without also passing `--userns=keep-id`.)
+PODMAN_HPC_RUN_ARGS=(--user 0:0)
 
 # ---- Pipeline options (forwarded to the container when non-empty) -----------
 
@@ -80,6 +87,10 @@ FORWARD_VARS=(
 
 # Argument vector for `podman_hpc run`, assembled below.
 podman_hpc_args=(run --rm)
+
+# HDF5 file locking isn't supported on parallel filesystems like Lustre ($PSCRATCH)
+# and makes opening files fail, so turn it off.
+podman_hpc_args+=(--env "HDF5_USE_FILE_LOCKING=FALSE")
 
 if [[ -n "$INPUT_DIR" ]]; then
     if [[ ! -d "$INPUT_DIR" ]]; then

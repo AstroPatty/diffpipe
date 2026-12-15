@@ -1,6 +1,8 @@
 import os
 import queue
+import resource
 import shutil
+import sys
 import threading
 import time
 from collections.abc import Callable
@@ -126,6 +128,19 @@ def detach_from_mpi_launcher():
         del os.environ[var]
 
 
+def measure_peak_memory(process: Callable, item):
+    """
+    Run process(item) and return its result along with the worker's peak resident
+    memory in bytes. Each slice gets a fresh worker, so this is the slice's peak.
+    """
+    result = process(item)
+    # ru_maxrss is in KiB on Linux (bytes on macOS, where this only runs in tests)
+    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    if sys.platform != "darwin":
+        peak *= 1024
+    return result, peak
+
+
 def slice_input_files(step_data) -> list[Path]:
     return step_data[FileType.CORE] + step_data.get(FileType.SYNTH_CORE, [])
 
@@ -194,8 +209,8 @@ def run_slices(
         (Budget(n_procs), lambda s: 1)
     ]
     until_copied: list[tuple[Budget, Callable[[int], int]]] = []
+    overhead = IN_MEMORY_OVERHEAD if scratch is None else IN_MEMORY_INPUTS_OVERHEAD
     if max_memory is not None:
-        overhead = IN_MEMORY_OVERHEAD if scratch is None else IN_MEMORY_INPUTS_OVERHEAD
         while_processing.append(
             (Budget(max_memory), lambda s: int(overhead * sizes[s]))
         )
@@ -229,7 +244,7 @@ def run_slices(
                 step_data = work_orders[s]
                 if scratch is not None:
                     step_data = output_to_scratch(s, step_data, scratch)
-                future = ex.submit(process, (s, step_data))
+                future = ex.submit(measure_peak_memory, process, (s, step_data))
                 future.add_done_callback(
                     lambda f, s=s, d=step_data: events.put(("processed", s, d, f))
                 )
@@ -253,8 +268,17 @@ def run_slices(
                 event, s, step_data, outcome = events.get()
                 if isinstance(outcome, BaseException):
                     raise outcome
-                outcome.result()
+                result = outcome.result()
                 if event == "processed":
+                    _, peak = result
+                    estimate = (
+                        f" (estimated {overhead}x)" if max_memory is not None else ""
+                    )
+                    logger.info(
+                        f"Slice {s} peak memory {peak / 1e9:.1f} GB, "
+                        f"{peak / max(sizes[s], 1):.2f}x its {sizes[s] / 1e9:.1f} GB "
+                        f"of inputs{estimate}"
+                    )
                     scheduler.release(s, while_processing)
                     if scratch is not None:
                         copy = copier.submit(stage_out, s, work_orders[s], step_data)

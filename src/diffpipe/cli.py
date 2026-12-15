@@ -1,5 +1,6 @@
 import multiprocessing
 import os
+import shutil
 import sys
 from functools import partial
 from pathlib import Path
@@ -37,7 +38,9 @@ def diffpipe():
     type=OUTPUT_FOLDER,
     help="Fast local storage to write outputs to. Each output is written there "
     "directly, copied to OUTPUT_FOLDER in the background as soon as it is finished, "
-    "and then removed from scratch",
+    "and then removed from scratch. diffpipe works in a 'diffpipe' subdirectory of "
+    "this folder, which is wiped at the start of the run if it exists and removed "
+    "when the run ends",
 )
 @click.option(
     "--in-memory/--no-in-memory",
@@ -131,7 +134,12 @@ def run(
     scratch_path = scratch
     if scratch is not None:
         scratch_path = scratch / "diffpipe"
-        scratch_path.mkdir(parents=False, exist_ok=False)
+        # Leftovers from an earlier run (e.g. one killed by the scheduler) are never
+        # reused, so start from an empty directory
+        if scratch_path.exists():
+            logger.warning(f"Clearing existing scratch directory {scratch_path}")
+            shutil.rmtree(scratch_path)
+        scratch_path.mkdir(parents=False)
     if n_procs is None:
         n_procs = multiprocessing.cpu_count()
 
@@ -164,8 +172,9 @@ def run(
         sys.exit(1)
     finally:
         schema_path.unlink(missing_ok=True)
-    if scratch_path is not None:
-        scratch_path.rmdir()
+        # Clear scratch whether or not the run succeeded, so it doesn't fill up
+        if scratch_path is not None:
+            shutil.rmtree(scratch_path, ignore_errors=True)
 
     logger.success("All files processed!")
 
