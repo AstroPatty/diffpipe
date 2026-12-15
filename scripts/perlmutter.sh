@@ -30,14 +30,13 @@ set -euo pipefail
 # Container image to run. Override with DIFFPIPE_IMAGE.
 IMAGE="${DIFFPIPE_IMAGE:-docker.io/astropatty/diffpipe:latest}"
 
-# Host directory mounted read-only at /input. Empty skips the mount.
+# Host directory mounted read-only at /input. 
 INPUT_DIR="${DIFFPIPE_INPUT_DIR:-}"
 
-# Host directory mounted read-write at /output. Empty skips the mount.
+# Host directory mounted read-write at /output. 
 OUTPUT_DIR="${DIFFPIPE_OUTPUT_DIR:-}"
 
-# Host directory mounted read-write at /scratch. Empty skips the mount and the
-# automatic --scratch flag.
+# Host directory mounted read-write at /scratch. Not required
 SCRATCH_DIR="${DIFFPIPE_SCRATCH_DIR:-}"
 
 # Extra `podman_hpc run` arguments.
