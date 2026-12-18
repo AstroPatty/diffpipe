@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 
 [[package]]
@@ -131,7 +131,7 @@ requires-dist = [
     { name = "healpy", specifier = ">=1.18.1" },
     { name = "loguru", specifier = ">=0.7.3" },
     { name = "numpy", specifier = ">=2.3.1" },
-    { name = "opencosmo", specifier = ">=1.3.0" },
+    { name = "opencosmo", specifier = ">=1.5.3" },
     { name = "tqdm", specifier = ">=4.67.1" },
 ]
 
@@ -404,7 +404,7 @@ wheels = [
 
 [[package]]
 name = "opencosmo"
-version = "1.5.0"
+version = "1.5.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "astropy" },
@@ -417,18 +417,18 @@ dependencies = [
     { name = "pydantic" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/76/98/710a8fae0cb5a1acafdc128a4e47afc9529179c7b66f91e2c66ea7801ea6/opencosmo-1.5.0-cp312-cp312-macosx_10_12_x86_64.whl", hash = "sha256:4680dcaf47b01d656a7c0f39ef0ce949c50edefa4b678d0fac2a9158ef07ce6f", size = 816476, upload-time = "2026-12-07T19:36:55.519Z" },
-    { url = "https://files.pythonhosted.org/packages/64/89/e50c55c1b20c09c3e1349ce3b31c355d702d781505b8c255b5f82136fddf/opencosmo-1.5.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:2ffbf0f26adb7d978c289c2532d2682cdd89adb7727631e11d24c357364a0649", size = 805677, upload-time = "2026-12-07T19:36:56.88Z" },
-    { url = "https://files.pythonhosted.org/packages/0b/9f/8c4b0dd645b6317b6f0703bd6ff2b8d4930b931d859393ff915fb67b5126/opencosmo-1.5.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:8567420a4eaf08c789680b88b8b73cd1c92bc6597db7924fb6d8b3fcc2bce5e3", size = 845832, upload-time = "2026-12-07T19:36:57.792Z" },
-    { url = "https://files.pythonhosted.org/packages/29/d6/46fba0c2175a7e4c57ec9d910e3fae334eed79de652651528642b6630140/opencosmo-1.5.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:078a57b3cbb058c982ea61db4d63c77f127d592432d819fae3771bdb32fba10a", size = 859755, upload-time = "2026-12-07T19:36:58.766Z" },
-    { url = "https://files.pythonhosted.org/packages/f2/8d/e93febd735e86d1171d9a3daea24634a0604b05b9a0b071bd7c221c7d8f9/opencosmo-1.5.0-cp313-cp313-macosx_10_12_x86_64.whl", hash = "sha256:d877255c5b6f4d291d360b968ec0bc53e4b476ca2c926851d9d914bc3e597d79", size = 816838, upload-time = "2026-12-07T19:36:59.864Z" },
-    { url = "https://files.pythonhosted.org/packages/27/a4/aa1353430feb13415ba6aa26503e4fb5dd3f527d707b498c29e865eed5f1/opencosmo-1.5.0-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:c0a4d58ab75ccd172ff17b7db724a981616705bf39ecdd6642d16ff7427fd5b5", size = 805528, upload-time = "2026-12-07T19:37:00.885Z" },
-    { url = "https://files.pythonhosted.org/packages/2b/b9/cf8bb0e792cfb382970ac7b1c5570857f4918b228e0f69973f1bcde4f3b7/opencosmo-1.5.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:11b426799fe97f8548cb8be7278d66c968c6ccd4ddaff9a7fa3a8a8bfb9d1e0d", size = 845813, upload-time = "2026-12-07T19:37:01.958Z" },
-    { url = "https://files.pythonhosted.org/packages/8f/6b/3d989516fa691b99f10f0d677abd3cc1f789771538503679456ef35b441d/opencosmo-1.5.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:c790c679817cca5ceac9f4cc0f4e1ccb144f333994145a68cd787a264f7fe113", size = 860059, upload-time = "2026-12-07T19:37:02.993Z" },
-    { url = "https://files.pythonhosted.org/packages/d1/d5/0740564c58c162eec1806a1b9bc24ead4351fb226ed73ebd68c640d79202/opencosmo-1.5.0-cp314-cp314-macosx_10_12_x86_64.whl", hash = "sha256:454ad373827e50ae3d3068645baf2bcbb2f8e64d4428d0b5a104cb465ead67d6", size = 819805, upload-time = "2026-12-07T19:37:04.286Z" },
-    { url = "https://files.pythonhosted.org/packages/d4/ef/aeb109eb21cd201692deb2ee94aac3b716779e93143d1b93495ebd68ea9f/opencosmo-1.5.0-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:17e20204af8a86a545fcf2d32abf8ad4ffe3d3e2d32df5752c64819c6db151de", size = 808904, upload-time = "2026-12-07T19:37:05.535Z" },
-    { url = "https://files.pythonhosted.org/packages/6d/9a/ce6378cce77d0ef95692109bf274bd34e5b5cece8183880d9bc4ddfa291a/opencosmo-1.5.0-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:baf71d22d969dba077db3a39931d490130e23813c03abf6436d3a56f7c123404", size = 849016, upload-time = "2026-12-07T19:37:06.511Z" },
-    { url = "https://files.pythonhosted.org/packages/ef/b7/1dab82a66a95ac05bc80fe6516ea8d4eddea9407f7bc8dbd5144a6c445d2/opencosmo-1.5.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:d4d1ef0206763159e2f10bb392702e63efafdf56cac6230d576f26776a73a826", size = 862761, upload-time = "2026-12-07T19:37:07.468Z" },
+    { url = "https://files.pythonhosted.org/packages/9a/64/9f1c8b786caf0830289ecb2462e0fbbf57ff9d63a40e08724654667f9734/opencosmo-1.5.3-cp312-cp312-macosx_10_12_x86_64.whl", hash = "sha256:163c561ebce5aa9b9ce78b715ffbdc29795a39fe49b9a93987d4e0be166cdacf", size = 817242, upload-time = "2026-12-18T17:35:39.008Z" },
+    { url = "https://files.pythonhosted.org/packages/d4/41/1fb9d84d6148bcd2572f83ec7ede1def8d3a2ff30d10be293ef5bcf32b1e/opencosmo-1.5.3-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:c6381d542e9359dc9603a3218f3a315be5054c548f2a43a5a46a32f8899d2681", size = 806341, upload-time = "2026-12-18T17:35:40.478Z" },
+    { url = "https://files.pythonhosted.org/packages/83/56/2d64f726533f9815fb795bb7e08c7fd34ca982de2ce87943f51d68531ccc/opencosmo-1.5.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:fad893862a886876e0121b29a873e4adf4b13196a96a7922a84c7c4e39856baa", size = 846613, upload-time = "2026-12-18T17:35:41.766Z" },
+    { url = "https://files.pythonhosted.org/packages/3d/d4/609116f339b91f37d6e333466170a9f6d9549ad2474e7d4af23adcd4d66b/opencosmo-1.5.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:22ddff7019b6ffbd003d3e961db5f99068a1331155f4d4ca390f6ff3c7218049", size = 860663, upload-time = "2026-12-18T17:35:42.827Z" },
+    { url = "https://files.pythonhosted.org/packages/9b/53/77a50635472b2098cf1a6ee224e79f85d42838023c7d8e91cc35539e21a8/opencosmo-1.5.3-cp313-cp313-macosx_10_12_x86_64.whl", hash = "sha256:f4d3410e032dfa88061e79ae314613834a6388841c8e18e2c097df21beea0dc1", size = 817605, upload-time = "2026-12-18T17:35:44.004Z" },
+    { url = "https://files.pythonhosted.org/packages/df/a4/7d0664b5d8dca6617619411fd314f770bbb5fd909714e62ffb787458437e/opencosmo-1.5.3-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:44ca1ba810c71425be267d9a642fa0bebdf43c6bcfd0e612ec826c93f4c95068", size = 806230, upload-time = "2026-12-18T17:35:45.271Z" },
+    { url = "https://files.pythonhosted.org/packages/d7/e2/111ecf39c5cb53308b175cbecc85a70108d47b1d8dc68eeb5953bf2dfa68/opencosmo-1.5.3-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:14835643f8654e374b767f3a9f7079c96dac70625b67564cbbe670a0848fde57", size = 846621, upload-time = "2026-12-18T17:35:46.988Z" },
+    { url = "https://files.pythonhosted.org/packages/89/54/2af625cb56fee24582a1522deebaa058a74a8f23a5bec09a8dd0f09bb426/opencosmo-1.5.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:0f5d9ed00e81ce320197fff3af6bed3288fd8f036f0af87be7ad00db2d7403b2", size = 860834, upload-time = "2026-12-18T17:35:48.072Z" },
+    { url = "https://files.pythonhosted.org/packages/98/ad/591cc05b2e0e098f7ee3411d8f22f6bf86ada49191b9fdb8b3e0dea35e8b/opencosmo-1.5.3-cp314-cp314-macosx_10_12_x86_64.whl", hash = "sha256:ab167e110baf19743e44d63f25645e323395dda97476147c9961698f732822f7", size = 820580, upload-time = "2026-12-18T17:35:49.171Z" },
+    { url = "https://files.pythonhosted.org/packages/e3/7b/38a9fe732aeeee8a271cc5f1cc8292eaf5bb58859f6e1709c983a50a13ab/opencosmo-1.5.3-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:bb2b6654e14b62ecad9d6a57ae7bc81ca47a246aca4937fc0e80f6796284ec69", size = 809662, upload-time = "2026-12-18T17:35:50.163Z" },
+    { url = "https://files.pythonhosted.org/packages/f6/c9/ad13bd541004b33848c3a72a3909e244b0d80147527472572446154c41f9/opencosmo-1.5.3-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:14179e07142ab126bef31ea806fe8e10191aa3dd41be7a17a84053082e293ccd", size = 849851, upload-time = "2026-12-18T17:35:51.381Z" },
+    { url = "https://files.pythonhosted.org/packages/c7/5d/e506ce6b984030112b538e9e6dc3c703bd152aaae77228bf858b1504792b/opencosmo-1.5.3-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:5eb8ca3f18fb12b5e471e659fea6a7fbc18a562fba25a3a8ee42c557c5eb505f", size = 863532, upload-time = "2026-12-18T17:35:52.731Z" },
 ]
 
 [[package]]
